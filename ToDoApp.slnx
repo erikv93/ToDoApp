@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="ToDoApp/ToDoApp.csproj">
+    <Deploy Solution="Debug|*" />
+  </Project>
+</Solution>

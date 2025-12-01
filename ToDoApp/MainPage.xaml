@@ -1,0 +1,57 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:ToDoApp"
+             x:Class="ToDoApp.MainPage">
+    <ContentPage.ToolbarItems>
+        <ToolbarItem 
+            Text="Add item" 
+            Clicked="GoToAddToDoItemPageClicked" />
+    </ContentPage.ToolbarItems>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <CollectionView
+            x:Name="ToDoCollectionView"
+            ItemsSource="{Binding ToDoListItems}"
+            SelectionMode="Single"
+            SelectedItem="{Binding SelectedToDoItem}"
+            Grid.Row="0">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid>
+                        <Label
+                        Text="{Binding Title}"
+                        FontSize="20"
+                        VerticalOptions="Center"
+                        Margin="10,0" />
+                        <CheckBox
+                        IsChecked="{Binding IsCompleted}"
+                        HorizontalOptions="End"
+                        VerticalOptions="Center"
+                        Margin="0,0,10,0" />
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+        <Grid Grid.Row="1" IsVisible="{Binding IsDeleteButtonVisible}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+            <Button
+                Grid.Column="0"
+                Text="Cancel"
+                Command="{Binding CancelSelectionCommand}"
+                />
+            <Button
+                Grid.Column="1"
+                Text="Delete" 
+                BackgroundColor="Red" 
+                Command="{Binding DeleteToDoItemCommand}"/>
+        </Grid>
+
+    </Grid>
+</ContentPage>
