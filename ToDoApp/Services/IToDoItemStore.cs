@@ -1,6 +1,6 @@
 ﻿using ToDoApp.Models;
 
-namespace ToDoApp;
+namespace ToDoApp.Services;
 
 public interface IToDoItemStore
 {

@@ -1,6 +1,6 @@
 ﻿using ToDoApp.Models;
 
-namespace ToDoApp;
+namespace ToDoApp.Services;
 public class ToDoItemStore : IToDoItemStore
 {
     private string DbPath = Path.Combine(FileSystem.AppDataDirectory, "ToDoItems.db");
